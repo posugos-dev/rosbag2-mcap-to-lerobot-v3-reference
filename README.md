@@ -139,7 +139,7 @@ derives `timestamp` from a fresh `frame_index`. Two details that actually bite:
 | check | evidence in this run |
 |---|---|
 | every episode starts at `timestamp == 0.0` | ep0/1/2 = 0.00e+00 |
-| frame spacing is exactly `1/fps`, strictly increasing | max `|dt − 1/fps|` = 1.8e-07 s |
+| frame spacing is exactly `1/fps`, strictly increasing | max `abs(dt − 1/fps)` = 1.8e-07 s |
 | last frame equals `(n−1)/fps` | 2.6000 vs 2.6000, all episodes |
 | bag wall-clock time is dropped at the boundary | 1700000000 s → 0.000 s, 1700000030 s → 0.000 s |
 | `frame_index` restarts at 0, `index` stays contiguous | starts `[0,0,0]`, `index` 0…119 |
@@ -259,7 +259,7 @@ independent verifier. Adapting it to another robot or another recording stack is
 mapping file plus a review of the alignment policies.
 
 If you want a second pair of eyes on a dataset you already produced — or the conversion done
-for your recordings — write to **posugos@gmail.com** with:
+for your recordings — write to **[posugos@gmail.com](mailto:posugos@gmail.com)** with:
 
 - the robot and the joint list,
 - the ROS 2 topics (or the source format: MCAP, rosbag2, HDF5, custom),
@@ -317,5 +317,3 @@ Limits section says so.
 MIT — see [LICENSE](LICENSE). Applies to the code, the fixture recording and the generated
 dataset. The dataset is synthetic, produced by the scripts in this repository; no third-party
 data is included.
-
-
