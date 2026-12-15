@@ -1,0 +1,70 @@
+<mujoco model="so100_like_5dof_gripper">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.005" integrator="implicit"/>
+  <size njmax="500" nconmax="200"/>
+  <visual>
+    <global offwidth="320" offheight="240"/>
+    <quality shadowsize="1024"/>
+  </visual>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" width="128" height="128"
+             rgb1="0.9 0.9 0.9" rgb2="0.75 0.75 0.75"/>
+    <material name="grid" texture="grid" texrepeat="4 4" reflectance="0.05"/>
+    <material name="arm" rgba="0.85 0.35 0.15 1"/>
+    <material name="dark" rgba="0.2 0.2 0.22 1"/>
+    <material name="cube" rgba="0.15 0.35 0.85 1"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 1.2" dir="0 0 -1" diffuse="0.8 0.8 0.8"/>
+    <geom name="table" type="plane" size="0.6 0.6 0.01" material="grid"/>
+    <body name="base" pos="0 0 0">
+      <geom type="cylinder" size="0.05 0.02" pos="0 0 0.02" material="dark"/>
+      <body name="link1" pos="0 0 0.04">
+        <joint name="shoulder_pan" armature="0.01" damping="0.6" type="hinge" axis="0 0 1" range="-1.9 1.9"/>
+        <geom type="capsule" fromto="0 0 0 0 0 0.06" size="0.022" material="arm"/>
+        <body name="link2" pos="0 0 0.06">
+          <joint name="shoulder_lift" armature="0.01" damping="0.6" type="hinge" axis="0 1 0" range="-1.7 1.7"/>
+          <geom type="capsule" fromto="0 0 0 0.12 0 0" size="0.018" material="arm"/>
+          <body name="link3" pos="0.12 0 0">
+            <joint name="elbow_flex" armature="0.01" damping="0.6" type="hinge" axis="0 1 0" range="-1.7 1.7"/>
+            <geom type="capsule" fromto="0 0 0 0.11 0 0" size="0.016" material="arm"/>
+            <body name="link4" pos="0.11 0 0">
+              <joint name="wrist_flex" armature="0.01" damping="0.4" type="hinge" axis="0 1 0" range="-1.7 1.7"/>
+              <geom type="capsule" fromto="0 0 0 0.05 0 0" size="0.014" material="arm"/>
+              <body name="link5" pos="0.05 0 0">
+                <joint name="wrist_roll" armature="0.005" damping="0.2" type="hinge" axis="1 0 0" range="-2.8 2.8"/>
+                <geom type="cylinder" size="0.012 0.012" euler="0 1.5708 0" material="dark"/>
+                <body name="gripper_base" pos="0.02 0 0">
+                  <geom type="box" size="0.015 0.03 0.012" material="dark"/>
+                  <body name="finger_left" pos="0.015 0.02 0">
+                    <joint name="gripper" damping="0.5" type="slide" axis="0 1 0" range="-0.02 0.0"/>
+                    <geom type="box" size="0.02 0.005 0.01" material="dark"/>
+                  </body>
+                  <body name="finger_right" pos="0.015 -0.02 0">
+                    <joint name="gripper_mirror" damping="0.5" type="slide" axis="0 -1 0" range="-0.02 0.0"/>
+                    <geom type="box" size="0.02 0.005 0.01" material="dark"/>
+                  </body>
+                  <camera name="wrist" pos="0.03 0 0.02" xyaxes="0 -1 0 0 0 1" fovy="70"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="cube" pos="0.20 0.06 0.02">
+      <freejoint name="cube_free"/>
+      <geom name="cube_geom" type="box" size="0.018 0.018 0.018" material="cube" mass="0.03"/>
+    </body>
+    <camera name="front" pos="0.55 -0.35 0.30" xyaxes="0.55 0.83 0 -0.35 0.23 0.91" fovy="60"/>
+  </worldbody>
+  <actuator>
+    <position name="shoulder_pan"   joint="shoulder_pan"   kp="25" ctrlrange="-1.9 1.9"/>
+    <position name="shoulder_lift"  joint="shoulder_lift"  kp="25" ctrlrange="-1.7 1.7"/>
+    <position name="elbow_flex"     joint="elbow_flex"     kp="20" ctrlrange="-1.7 1.7"/>
+    <position name="wrist_flex"     joint="wrist_flex"     kp="12" ctrlrange="-1.7 1.7"/>
+    <position name="wrist_roll"     joint="wrist_roll"     kp="8"  ctrlrange="-2.8 2.8"/>
+    <position name="gripper"        joint="gripper"        kp="10" ctrlrange="-0.02 0"/>
+    <position name="gripper_mirror" joint="gripper_mirror" kp="10" ctrlrange="-0.02 0"/>
+  </actuator>
+</mujoco>
