@@ -1,0 +1,49 @@
+{
+ "_comment": "Explicit topic -> feature contract for a SO-100-like arm recorded as ROS 2 (MCAP). Nothing here is inferred from topic names; change a line and the converter follows it, or refuses to run.",
+ "repo_id": "local/so100_rosbag2_mcap",
+ "robot_type": "so100_like_sim",
+ "fps": 15,
+ "task": "pick up the blue cube and close the gripper",
+ "task_topic": "/task_instruction",
+ "episodes": {
+  "topic": "/episode_index",
+  "gap_s": 5.0
+ },
+ "topics": {
+  "observation.state": {
+   "kind": "state",
+   "topic": "/joint_states",
+   "field": "position",
+   "names_from": "name",
+   "sync": "hold",
+   "max_lag_s": 0.0667
+  },
+  "action": {
+   "kind": "action",
+   "topic": "/arm_controller/commands",
+   "field": "data",
+   "sync": "hold",
+   "max_lag_s": 0.0667,
+   "names": [
+    "cmd_shoulder_pan",
+    "cmd_shoulder_lift",
+    "cmd_elbow_flex",
+    "cmd_wrist_flex",
+    "cmd_wrist_roll",
+    "cmd_gripper"
+   ]
+  },
+  "observation.images.front": {
+   "kind": "image",
+   "topic": "/camera/front/image_raw/compressed",
+   "sync": "nearest",
+   "max_lag_s": 0.0334
+  },
+  "observation.images.wrist": {
+   "kind": "image",
+   "topic": "/camera/wrist/image_raw/compressed",
+   "sync": "nearest",
+   "max_lag_s": 0.0334
+  }
+ }
+}
