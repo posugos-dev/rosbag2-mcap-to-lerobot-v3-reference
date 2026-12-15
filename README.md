@@ -270,6 +270,12 @@ You will get a reply with scope, what the verification would cover, and a timeli
 about the method itself are welcome in the [repository issues](https://github.com/posugos-dev/rosbag2-mcap-to-lerobot-v3-reference/issues), which also
 keeps the answer useful to the next person.
 
+If your dataset already exists and you would rather have it checked than built, there is a
+fixed-scope option: a **LeRobot Dataset Check** — ten checks against one dataset (v2.1 or
+v3.0), each marked pass / warning / fail with the evidence behind it, delivered as a written
+report. It runs the same verifier logic as this repository, on your data:
+[payhip.com/b/9E0qu](https://payhip.com/b/9E0qu).
+
 ## Limits
 
 - The bag is synthetic: a MuJoCo scene recorded through ROS 2 messages. It exercises timing, jitter,
