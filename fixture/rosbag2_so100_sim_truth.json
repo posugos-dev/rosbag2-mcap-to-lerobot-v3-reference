@@ -1,0 +1,58 @@
+{
+ "bag": "fixture/rosbag2_so100_sim",
+ "ros_distro": "ROS2_HUMBLE",
+ "state_hz": 50,
+ "fps": 15,
+ "img": 128,
+ "joints": [
+  "shoulder_pan",
+  "shoulder_lift",
+  "elbow_flex",
+  "wrist_flex",
+  "wrist_roll",
+  "gripper"
+ ],
+ "cameras": [
+  "front",
+  "wrist"
+ ],
+ "episode_gap_s": 30.0,
+ "episodes": [
+  {
+   "episode_index": 0,
+   "task": "pick up the blue cube and close the gripper",
+   "bag_start_s": 1700000000.0,
+   "bag_end_s": 1700000002.6666667,
+   "state_messages": 134,
+   "image_messages_per_camera": 80,
+   "expected_frames_at_fps": 40
+  },
+  {
+   "episode_index": 1,
+   "task": "pick up the blue cube and close the gripper",
+   "bag_start_s": 1700000030.0,
+   "bag_end_s": 1700000032.6666667,
+   "state_messages": 134,
+   "image_messages_per_camera": 80,
+   "expected_frames_at_fps": 40
+  },
+  {
+   "episode_index": 2,
+   "task": "push the blue cube toward the left edge of the table",
+   "bag_start_s": 1700000060.0,
+   "bag_end_s": 1700000062.6666667,
+   "state_messages": 134,
+   "image_messages_per_camera": 80,
+   "expected_frames_at_fps": 40
+  }
+ ],
+ "topic_message_counts": {
+  "/joint_states": 402,
+  "/arm_controller/commands": 402,
+  "/camera/front/image_raw/compressed": 120,
+  "/camera/wrist/image_raw/compressed": 120,
+  "/episode_index": 3,
+  "/task_instruction": 3,
+  "/gripper/effort": 402
+ }
+}
