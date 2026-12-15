@@ -1,0 +1,194 @@
+{
+ "bag": "fixture/rosbag2_so100_sim",
+ "storage": "mcap",
+ "dataset": "dataset/so100_rosbag2_mcap",
+ "fps": 15,
+ "episode_strategy": "topic:/episode_index",
+ "frames": 120,
+ "episodes": [
+  {
+   "episode_index": 0,
+   "bag_start_ns": 1700000000000000000,
+   "bag_end_ns": 1700000002726069162,
+   "grid_frames": 40,
+   "frames_written": 40,
+   "dropped": 0,
+   "bag_duration_s": 2.7261,
+   "dataset_duration_s": 2.6,
+   "task": "pick up the blue cube and close the gripper"
+  },
+  {
+   "episode_index": 1,
+   "bag_start_ns": 1700000030000000000,
+   "bag_end_ns": 1700000032726161578,
+   "grid_frames": 40,
+   "frames_written": 40,
+   "dropped": 0,
+   "bag_duration_s": 2.7262,
+   "dataset_duration_s": 2.6,
+   "task": "pick up the blue cube and close the gripper"
+  },
+  {
+   "episode_index": 2,
+   "bag_start_ns": 1700000060000000000,
+   "bag_end_ns": 1700000062726524330,
+   "grid_frames": 40,
+   "frames_written": 40,
+   "dropped": 0,
+   "bag_duration_s": 2.7265,
+   "dataset_duration_s": 2.6,
+   "task": "push the blue cube toward the left edge of the table"
+  }
+ ],
+ "tasks": {
+  "pick up the blue cube and close the gripper": 80,
+  "push the blue cube toward the left edge of the table": 40
+ },
+ "mapping": {
+  "observation.state": {
+   "topic": "/joint_states",
+   "field": "position",
+   "kind": "state",
+   "sync": "hold",
+   "max_lag_s": 0.0667
+  },
+  "action": {
+   "topic": "/arm_controller/commands",
+   "field": "data",
+   "kind": "action",
+   "sync": "hold",
+   "max_lag_s": 0.0667
+  },
+  "observation.images.front": {
+   "topic": "/camera/front/image_raw/compressed",
+   "field": null,
+   "kind": "image",
+   "sync": "nearest",
+   "max_lag_s": 0.0334
+  },
+  "observation.images.wrist": {
+   "topic": "/camera/wrist/image_raw/compressed",
+   "field": null,
+   "kind": "image",
+   "sync": "nearest",
+   "max_lag_s": 0.0334
+  }
+ },
+ "topic_inventory": [
+  {
+   "topic": "/arm_controller/commands",
+   "msgtype": "std_msgs/msg/Float64MultiArray",
+   "messages": 402
+  },
+  {
+   "topic": "/camera/front/image_raw/compressed",
+   "msgtype": "sensor_msgs/msg/CompressedImage",
+   "messages": 120
+  },
+  {
+   "topic": "/camera/wrist/image_raw/compressed",
+   "msgtype": "sensor_msgs/msg/CompressedImage",
+   "messages": 120
+  },
+  {
+   "topic": "/episode_index",
+   "msgtype": "std_msgs/msg/Int32",
+   "messages": 3
+  },
+  {
+   "topic": "/gripper/effort",
+   "msgtype": "std_msgs/msg/Float64",
+   "messages": 402
+  },
+  {
+   "topic": "/joint_states",
+   "msgtype": "sensor_msgs/msg/JointState",
+   "messages": 402
+  },
+  {
+   "topic": "/task_instruction",
+   "msgtype": "std_msgs/msg/String",
+   "messages": 3
+  }
+ ],
+ "ignored_topics": [
+  "/gripper/effort"
+ ],
+ "sync": {
+  "observation.state": {
+   "used": 120,
+   "missing": 0,
+   "lag_ms_max": 20.481,
+   "lag_ms_mean": 9.561
+  },
+  "action": {
+   "used": 120,
+   "missing": 0,
+   "lag_ms_max": 20.968,
+   "lag_ms_mean": 8.915
+  },
+  "observation.images.front": {
+   "used": 120,
+   "missing": 0,
+   "lag_ms_max": 18.824,
+   "lag_ms_mean": 11.555
+  },
+  "observation.images.wrist": {
+   "used": 120,
+   "missing": 0,
+   "lag_ms_max": 18.778,
+   "lag_ms_mean": 11.512
+  }
+ },
+ "image_format": "jpeg",
+ "jpeg": {
+  "frames": 240,
+  "quality": 90,
+  "bytes_before": 1879957,
+  "bytes_after": 531594,
+  "mean_abs_diff": 0.277,
+  "image_keys": [
+   "observation.images.front",
+   "observation.images.wrist"
+  ],
+  "stats": {
+   "image_keys": [
+    "observation.images.front",
+    "observation.images.wrist"
+   ],
+   "recomputed": true
+  }
+ },
+ "bytes": 563734,
+ "data_digest": "3ac96762ce9888cb8da82f2a5a2d2ac8",
+ "features": {
+  "observation.state": {
+   "dtype": "float32",
+   "shape": [
+    6
+   ]
+  },
+  "action": {
+   "dtype": "float32",
+   "shape": [
+    6
+   ]
+  },
+  "observation.images.front": {
+   "dtype": "image",
+   "shape": [
+    128,
+    128,
+    3
+   ]
+  },
+  "observation.images.wrist": {
+   "dtype": "image",
+   "shape": [
+    128,
+    128,
+    3
+   ]
+  }
+ }
+}
